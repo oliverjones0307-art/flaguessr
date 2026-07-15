@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flaguesser — Daily Flag Dispatch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- ======= GOOGLE ADSENSE ======================================================
+  Once your AdSense account is approved, uncomment the line below and replace
+  ca-pub-XXXXXXXXXXXXXXXX with your own publisher ID (from adsense.google.com).
+================================================================================ -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+<style>
+  :root{
+    --ink-navy:#0F2438;
+    --ink-navy-deep:#0A1826;
+    --parchment:#EFE9D8;
+    --parchment-light:#F7F2E4;
+    --parchment-line:#D8CEB0;
+    --brass:#B8934C;
+    --brass-light:#D2AE6C;
+    --compass-red:#B24B44;
+    --chart-green:#4C7A5E;
+    --chart-green-light:#6FA687;
+    --ink-text:#1B2B36;
+    --radius-lg:20px;
+    --radius-md:14px;
+    --radius-sm:9px;
+    --shadow-soft: 0 10px 30px rgba(6,15,26,0.35);
+    --shadow-soft-sm: 0 4px 14px rgba(6,15,26,0.25);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(184,147,76,0.12), transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(76,122,94,0.12), transparent 55%),
+      var(--ink-navy);
+    color:var(--parchment);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    padding:28px 16px 60px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .page{width:100%;max-width:520px;}
+  ::selection{background:var(--brass);color:var(--ink-navy-deep);}
+
+  /* ---------- Ad slots ---------- */
+  .ad-slot{
+    margin:0 0 16px;border-radius:var(--radius-md);overflow:hidden;
+    background:rgba(232,222,196,0.05);border:1px dashed rgba(232,222,196,0.15);
+    min-height:90px;display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .ad-slot::before{
+    content:'Advertisement';position:absolute;top:6px;left:10px;
+    font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:1px;text-transform:uppercase;
+    color:rgba(232,222,196,0.3);
+  }
+  .ad-slot:empty, .ad-slot.unfilled{display:none;} /* hide until real ads load */
+
+  /* ---------- Header ---------- */
+  header{margin-bottom:20px;}
+  .brand-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+  .brand{font-family:'Fraunces',serif;font-optical-sizing:auto;font-weight:700;font-size:26px;letter-spacing:0.3px;color:var(--parchment-light);}
+  .brand span{color:var(--brass-light);}
+  .header-actions{display:flex;gap:6px;}
+  .icon-btn{
+    background:rgba(232,222,196,0.07);border:1px solid rgba(232,222,196,0.16);color:var(--parchment);
+    font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.5px;
+    padding:6px 11px;border-radius:20px;cursor:pointer;transition:all .18s ease;
+  }
+  .icon-btn:hover{background:rgba(232,222,196,0.14);transform:translateY(-1px);}
+
+  .tabs{display:flex;gap:6px;background:rgba(232,222,196,0.06);padding:4px;border-radius:24px;border:1px solid rgba(232,222,196,0.1);}
+  .tab{
+    flex:1;text-align:center;padding:9px 10px;border-radius:20px;border:none;background:none;
+    color:rgba(232,222,196,0.6);font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;
+    cursor:pointer;transition:all .2s ease;letter-spacing:0.2px;
+  }
+  .tab.active{background:var(--brass);color:var(--ink-navy-deep);box-shadow:var(--shadow-soft-sm);}
+  .tab:not(.active):hover{color:var(--parchment-light);}
+
+  .meta-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(232,222,196,0.5);letter-spacing:0.5px;}
+  .meta-row b{color:var(--brass-light);}
+
+  /* ---------- Stage progress ---------- */
+  .stage-progress{display:flex;align-items:center;gap:6px;margin:16px 0 8px;}
+  .stage-progress .seg{flex:1;height:3px;border-radius:3px;background:rgba(232,222,196,0.14);position:relative;overflow:hidden;}
+  .stage-progress .seg.done{background:var(--chart-green-light);}
+  .stage-progress .seg.current{background:linear-gradient(90deg, var(--brass) 50%, rgba(232,222,196,0.14) 50%);}
+  .stage-labels{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:rgba(232,222,196,0.4);margin:0 0 26px;}
+  .stage-labels span.active{color:var(--brass-light);}
+
+  /* ---------- Panels (soft cards) ---------- */
+  .panel{
+    background:var(--parchment);color:var(--ink-text);
+    border-radius:var(--radius-lg);
+    padding:22px;
+    box-shadow:var(--shadow-soft);
+    margin-bottom:16px;
+    opacity:0; transform:translateY(8px);
+    animation: panelIn .35s ease forwards;
+  }
+  @keyframes panelIn{to{opacity:1;transform:translateY(0);}}
+  .panel h2{font-family:'Fraunces',serif;font-size:19px;margin:0 0 4px;font-weight:600;}
+  .panel .sub{font-size:12.5px;color:#5c6b74;margin:0 0 16px;}
+
+  /* ---------- Flag stage ---------- */
+  .flag-frame{
+    position:relative;
+    aspect-ratio:5/3;
+    width:78%;
+    max-width:320px;
+    margin:0 auto 18px;
+    border-radius:var(--radius-md);
+    overflow:hidden;
+    background:repeating-linear-gradient(45deg, rgba(27,43,54,0.04) 0 10px, rgba(27,43,54,0.08) 10px 20px);
+    box-shadow: inset 0 0 0 1px rgba(27,43,54,0.1), 0 6px 18px rgba(27,43,54,0.18);
+  }
+  .flag-frame img{width:100%;height:100%;object-fit:cover;display:block;}
+  .badge{
+    display:inline-flex;align-items:center;gap:5px;
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:1px;text-transform:uppercase;
+    padding:4px 10px;border-radius:20px;margin-bottom:14px;
+  }
+  .badge.win{background:rgba(76,122,94,0.15);color:var(--chart-green);}
+  .badge.lose{background:rgba(178,75,68,0.12);color:var(--compass-red);}
+
+  .tries-track{display:flex;gap:6px;margin-bottom:14px;}
+  .stub{flex:1;height:6px;border-radius:3px;background:rgba(27,43,54,0.08);transition:background .2s ease;}
+  .stub.hit{background:var(--chart-green);}
+  .stub.miss{background:var(--compass-red);}
+
+  .guess-form{position:relative;display:flex;gap:8px;margin-bottom:6px;}
+  .input-wrap{position:relative;flex:1;}
+  input[type=text]{
+    width:100%;padding:11px 14px;border-radius:var(--radius-sm);border:1.5px solid rgba(27,43,54,0.15);
+    background:var(--parchment-light);color:var(--ink-text);
+    font-family:'IBM Plex Sans',sans-serif;font-size:14.5px;outline:none;transition:border-color .15s ease;
+  }
+  input[type=text]:focus{border-color:var(--brass);}
+  input[type=text]::placeholder{color:#93A0A8;}
+  input[type=text]:disabled{opacity:0.45;}
+  .btn{
+    padding:0 18px;border-radius:var(--radius-sm);border:none;
+    background:var(--ink-navy);color:var(--parchment-light);font-weight:600;
+    font-family:'IBM Plex Sans',sans-serif;font-size:13.5px;cursor:pointer;letter-spacing:0.2px;
+    transition:transform .12s ease, background .15s ease;
+  }
+  .btn:hover:not(:disabled){background:var(--ink-navy-deep);}
+  .btn:active:not(:disabled){transform:scale(0.96);}
+  .btn:disabled{opacity:0.35;cursor:not-allowed;}
+  .btn.primary{background:var(--brass);color:var(--ink-navy-deep);}
+  .btn.primary:hover:not(:disabled){background:var(--brass-light);}
+  .btn.full{width:100%;padding:12px 18px;}
+  .btn.ghost{background:transparent;border:1.5px solid rgba(27,43,54,0.2);color:var(--ink-text);}
+
+  .autocomplete{
+    position:absolute;top:calc(100% + 4px);left:0;right:0;
+    background:var(--parchment-light);border:1px solid rgba(27,43,54,0.12);
+    border-radius:var(--radius-sm);max-height:210px;overflow-y:auto;z-index:20;
+    box-shadow:0 10px 24px rgba(6,15,26,0.25);
+  }
+  .autocomplete div{padding:9px 14px;cursor:pointer;font-size:13.5px;color:var(--ink-text);}
+  .autocomplete div:hover, .autocomplete div.active{background:rgba(184,147,76,0.18);}
+  .form-msg{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--compass-red);min-height:16px;margin:6px 0 10px 2px;}
+
+  @keyframes shake{
+    10%,90%{transform:translateX(-2px);} 20%,80%{transform:translateX(4px);}
+    30%,50%,70%{transform:translateX(-6px);} 40%,60%{transform:translateX(6px);}
+  }
+  .shake{animation:shake .4s;}
+
+  .rows{display:flex;flex-direction:column;gap:7px;margin:14px 0 4px;}
+  .row{
+    display:flex;align-items:center;gap:10px;
+    background:rgba(27,43,54,0.04);border-radius:var(--radius-sm);padding:9px 12px;
+    animation: rowIn .22s ease;
+  }
+  @keyframes rowIn{from{opacity:0;transform:translateY(-3px);}to{opacity:1;transform:translateY(0);}}
+  .row .idx{font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:#8b98a0;width:14px;}
+  .row .name{flex:1;font-size:14px;font-weight:500;}
+  .row .tags{display:flex;gap:5px;}
+  .tag{
+    font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.4px;text-transform:uppercase;
+    padding:3px 7px;border-radius:10px;
+  }
+  .tag.yes{background:rgba(76,122,94,0.18);color:var(--chart-green);}
+  .tag.no{background:rgba(27,43,54,0.06);color:#8b98a0;}
+  .tag.correct{background:var(--chart-green);color:#fff;font-weight:700;}
+
+  /* ---------- Map stage ---------- */
+  .map-wrap{
+    position:relative;border-radius:var(--radius-md);overflow:hidden;
+    box-shadow: inset 0 0 0 1px rgba(27,43,54,0.1), 0 6px 18px rgba(27,43,54,0.18);
+    cursor:crosshair;margin-bottom:14px;background:#9fc1d9;
+  }
+  .map-wrap img{width:100%;display:block;pointer-events:none;user-select:none;}
+  .pin{
+    position:absolute;width:16px;height:16px;margin:-16px 0 0 -8px;
+    transform-origin:bottom center;pointer-events:none;
+  }
+  .pin svg{width:100%;height:100%;filter:drop-shadow(0 2px 3px rgba(0,0,0,0.4));}
+  .map-feedback{
+    display:flex;align-items:center;gap:10px;background:rgba(27,43,54,0.04);
+    border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:12px;font-size:13px;min-height:20px;
+  }
+  .map-feedback .arrow{display:inline-block;transition:transform .3s ease;font-size:16px;}
+  .attempts-track{display:flex;gap:6px;margin-bottom:14px;}
+
+  /* ---------- Neighbours stage ---------- */
+  .neighbor-progress{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#5c6b74;margin-bottom:10px;letter-spacing:0.5px;}
+  .neighbor-flag{
+    width:56%;max-width:220px;aspect-ratio:5/3;margin:0 auto 16px;border-radius:var(--radius-md);
+    overflow:hidden;box-shadow: inset 0 0 0 1px rgba(27,43,54,0.1), 0 6px 16px rgba(27,43,54,0.16);
+  }
+  .neighbor-flag img{width:100%;height:100%;object-fit:cover;display:block;}
+  .neighbor-result{
+    text-align:center;font-size:13.5px;margin:10px 0 4px;padding:9px;border-radius:var(--radius-sm);
+  }
+  .neighbor-result.correct{background:rgba(76,122,94,0.15);color:var(--chart-green);}
+  .neighbor-result.wrong{background:rgba(178,75,68,0.12);color:var(--compass-red);}
+  .no-neighbors{text-align:center;padding:20px 0;color:#5c6b74;font-size:13.5px;}
+
+  /* ---------- Summary ---------- */
+  .summary-item{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:12px 0;border-bottom:1px solid rgba(27,43,54,0.08);
+  }
+  .summary-item:last-of-type{border-bottom:none;}
+  .summary-item .label{font-size:13.5px;color:#5c6b74;}
+  .summary-item .value{font-family:'IBM Plex Mono',monospace;font-size:13.5px;font-weight:600;}
+  .value.good{color:var(--chart-green);}
+  .value.bad{color:var(--compass-red);}
+  .share-btn{margin-top:16px;}
+
+  .toast{
+    position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--brass);color:var(--ink-navy-deep);padding:10px 18px;border-radius:20px;
+    font-size:13px;font-weight:600;opacity:0;transition:all .25s ease;pointer-events:none;z-index:100;
+    box-shadow:var(--shadow-soft-sm);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  /* ---------- Footer ---------- */
+  footer{display:flex;justify-content:space-between;align-items:center;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:rgba(232,222,196,0.5);padding:0 4px;}
+  footer b{color:var(--brass-light);}
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;background:rgba(10,24,38,0.72);display:flex;align-items:center;justify-content:center;
+    padding:20px;z-index:50;backdrop-filter:blur(2px);
+  }
+  .modal-overlay[hidden]{display:none;}
+  .modal{
+    background:var(--parchment);color:var(--ink-text);border-radius:var(--radius-lg);padding:26px;max-width:420px;width:100%;
+    box-shadow:0 24px 60px rgba(0,0,0,0.45);max-height:80vh;overflow-y:auto;
+  }
+  .modal h3{font-family:'Fraunces',serif;font-size:19px;margin:0 0 14px;}
+  .modal p, .modal li{font-size:13.5px;line-height:1.6;color:#3a4a55;}
+  .modal .close-btn{margin-top:16px;}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0;text-align:center;}
+  .stats-grid div b{display:block;font-family:'Fraunces',serif;font-size:22px;}
+  .stats-grid div span{font-size:9.5px;text-transform:uppercase;letter-spacing:0.5px;color:#6b7a83;}
+  .dist-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;}
+  .dist-bar{background:var(--brass);height:15px;border-radius:8px;min-width:16px;color:#fff;
+    display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:10px;}
+  .dist-track{flex:1;background:rgba(27,43,54,0.07);border-radius:8px;}
+
+  /* ---------- Language page ---------- */
+  .lang-stats-strip{display:flex;gap:10px;margin-bottom:16px;}
+  .lang-stats-strip .chip{
+    flex:1;background:rgba(232,222,196,0.07);border:1px solid rgba(232,222,196,0.12);border-radius:var(--radius-sm);
+    padding:10px;text-align:center;
+  }
+  .lang-stats-strip .chip b{display:block;font-family:'Fraunces',serif;font-size:20px;color:var(--brass-light);}
+  .lang-stats-strip .chip span{font-family:'IBM Plex Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:0.5px;color:rgba(232,222,196,0.5);}
+  .lang-country{text-align:center;margin-bottom:16px;}
+  .lang-country .flagmini{width:44%;max-width:170px;aspect-ratio:5/3;margin:0 auto 10px;border-radius:var(--radius-md);overflow:hidden;box-shadow: inset 0 0 0 1px rgba(27,43,54,0.1), 0 6px 16px rgba(27,43,54,0.16);}
+  .lang-country .flagmini img{width:100%;height:100%;object-fit:cover;display:block;}
+  .lang-country .cname{font-family:'Fraunces',serif;font-size:22px;font-weight:600;}
+  .lang-result{text-align:center;font-size:13.5px;margin:12px 0 4px;padding:10px;border-radius:var(--radius-sm);}
+  .lang-result.correct{background:rgba(76,122,94,0.15);color:var(--chart-green);}
+  .lang-result.wrong{background:rgba(178,75,68,0.12);color:var(--compass-red);}
+
+  @media (max-width:420px){
+    .brand{font-size:22px;}
+    .panel{padding:17px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .row, .shake, .panel{animation:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="brand-row">
+      <div class="brand">Flaguesser<span>.</span></div>
+      <div class="header-actions">
+        <button class="icon-btn" id="howtoBtn">How to play</button>
+        <button class="icon-btn" id="statsBtn">Stats</button>
+      </div>
+    </div>
+    <div class="meta-row" id="gameMetaRow">
+      <span id="issueLabel">Dispatch No. —</span>
+      <span id="dateLabel">—</span>
+    </div>
+  </header>
+
+  <!-- ============ GAME PAGE ============ -->
+  <main id="pageGame">
+
+    <!-- Ad slot: top banner. After AdSense approval, paste your ad unit inside
+         this div and remove the "unfilled" class. Example:
+         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX"
+              data-ad-slot="YYYYYYYYYY" data-ad-format="auto" data-full-width-responsive="true"></ins>
+         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script> -->
+    <div class="ad-slot unfilled" id="adTop"></div>
+
+    <div class="stage-progress" id="stageProgress">
+      <div class="seg" data-seg="flag"></div>
+      <div class="seg" data-seg="map"></div>
+      <div class="seg" data-seg="neighbors"></div>
+      <div class="seg" data-seg="language"></div>
+    </div>
+    <div class="stage-labels">
+      <span data-label="flag">Flag</span>
+      <span data-label="map">Locate</span>
+      <span data-label="neighbors">Neighbours</span>
+      <span data-label="language">Language</span>
+    </div>
+
+    <!-- Stage: Flag -->
+    <section class="panel" id="stageFlag" hidden>
+      <h2>Name the flag</h2>
+      <p class="sub">Five tries. Each guess reveals whether it shares a continent or hemisphere with the answer.</p>
+      <div class="flag-frame"><img id="flagImg" alt="Today's flag" src=""></div>
+      <div id="flagBadgeWrap"></div>
+      <div class="tries-track" id="triesTrack"></div>
+      <form class="guess-form" id="flagForm" autocomplete="off">
+        <div class="input-wrap">
+          <input type="text" id="flagInput" placeholder="Name a country…" autocomplete="off">
+          <div class="autocomplete" id="flagAutocomplete" hidden></div>
+        </div>
+        <button type="submit" class="btn primary" id="flagSubmitBtn">Guess</button>
+      </form>
+      <div class="form-msg" id="flagMsg"></div>
+      <div class="rows" id="flagRows"></div>
+      <button class="btn primary full" id="flagNextBtn" hidden>Next: Locate it on the map →</button>
+    </section>
+
+    <!-- Stage: Map -->
+    <section class="panel" id="stageMap" hidden>
+      <h2>Locate it on the map</h2>
+      <p class="sub">Click where you think <b id="mapTargetName">it</b> is. Three tries — get within range to nail it.</p>
+      <div class="map-wrap" id="mapWrap">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Equirectangular_projection_SW.jpg" alt="World map" id="mapImg">
+        <div id="pinsLayer"></div>
+      </div>
+      <div class="attempts-track" id="mapAttemptsTrack"></div>
+      <div class="map-feedback" id="mapFeedback">Click anywhere on the map to drop your first pin.</div>
+      <button class="btn primary full" id="mapNextBtn" hidden>Next: Neighbouring flags →</button>
+    </section>
+
+    <!-- Stage: Neighbours -->
+    <section class="panel" id="stageNeighbors" hidden>
+      <h2>Name the neighbours</h2>
+      <p class="sub" id="neighborSub">Countries that share a land border with today's answer.</p>
+      <div id="neighborContent"></div>
+    </section>
+
+    <!-- Stage: Language -->
+    <section class="panel" id="stageLanguage" hidden>
+      <h2>One last thing — the language</h2>
+      <p class="sub" id="langSub">What's the primary language spoken there? Two tries.</p>
+      <div class="lang-country">
+        <div class="flagmini"><img id="langFlagImg" src="" alt="Country flag"></div>
+        <div class="cname" id="langCountryName">—</div>
+      </div>
+      <div class="tries-track" id="langTriesTrack" style="max-width:120px;margin:0 auto 14px;"></div>
+      <form class="guess-form" id="langForm" autocomplete="off">
+        <div class="input-wrap">
+          <input type="text" id="langInput" placeholder="Type a language…" autocomplete="off">
+          <div class="autocomplete" id="langAutocomplete" hidden></div>
+        </div>
+        <button type="submit" class="btn primary" id="langSubmitBtn">Guess</button>
+      </form>
+      <div class="form-msg" id="langMsg"></div>
+      <div id="langResult"></div>
+      <button class="btn primary full" id="langNextBtn" hidden>See today's results →</button>
+    </section>
+
+    <!-- Stage: Summary -->
+    <section class="panel" id="stageSummary" hidden>
+      <h2>Today's dispatch, filed</h2>
+      <p class="sub">Come back tomorrow for a new flag.</p>
+      <div class="summary-item">
+        <span class="label">Flag</span>
+        <span class="value" id="sumFlag">—</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Location</span>
+        <span class="value" id="sumMap">—</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Neighbours</span>
+        <span class="value" id="sumNeighbors">—</span>
+      </div>
+      <div class="summary-item">
+        <span class="label">Language</span>
+        <span class="value" id="sumLang">—</span>
+      </div>
+      <button class="btn primary full share-btn" id="shareBtn">Copy result to share</button>
+    </section>
+
+  </main>
+
+  <!-- Ad slot: bottom banner. Same deal — paste an AdSense ad unit here and remove "unfilled". -->
+  <div class="ad-slot unfilled" id="adBottom"></div>
+
+  <footer>
+    <span>Next flag in <b id="countdown">--:--:--</b></span>
+    <span id="issueSmall">#—</span>
+  </footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-overlay" id="howtoOverlay" hidden>
+  <div class="modal">
+    <h3>How to play Flaguesser</h3>
+    <p>A new dispatch goes out every day at midnight, your local time, with four rounds:</p>
+    <ul>
+      <li><b>Name the flag</b> — five tries, with continent and hemisphere hints along the way.</li>
+      <li><b>Locate it</b> — click the world map. Three tries, with distance and direction feedback.</li>
+      <li><b>Name the neighbours</b> — identify the flags of countries that border the answer.</li>
+      <li><b>Name the language</b> — what's primarily spoken there? Two tries.</li>
+    </ul>
+    <p>Your streak and stats are tracked on this device.</p>
+    <button class="btn primary close-btn" data-close="howtoOverlay">Got it</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="statsOverlay" hidden>
+  <div class="modal">
+    <h3>Your record</h3>
+    <div class="stats-grid">
+      <div><b id="statPlayed">0</b><span>Played</span></div>
+      <div><b id="statWinPct">0%</b><span>Win rate</span></div>
+      <div><b id="statCurrent">0</b><span>Streak</span></div>
+      <div><b id="statMax">0</b><span>Best</span></div>
+    </div>
+    <p style="margin-bottom:6px;font-weight:600;">Flag-round guess distribution</p>
+    <div id="distContainer"></div>
+    <button class="btn primary close-btn" data-close="statsOverlay">Close</button>
+  </div>
+</div>
+
+<script>
+(function(){
+
+// ===== Storage shim: uses Claude artifact storage if present, otherwise localStorage (for the live site) =====
+if(!window.storage){
+  window.storage = {
+    async get(key){ const v = localStorage.getItem('flaguesser:'+key); if(v===null) throw new Error('not found'); return {key, value:v}; },
+    async set(key, value){ localStorage.setItem('flaguesser:'+key, value); return {key, value}; },
+    async delete(key){ localStorage.removeItem('flaguesser:'+key); return {key, deleted:true}; },
+    async list(prefix){ const keys=[]; for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k.startsWith('flaguesser:'+(prefix||''))) keys.push(k.slice('flaguesser:'.length)); } return {keys}; }
+  };
+}
+
+// ================= Country data: [name, code, continent, hemi, language] =================
+const RAW = [
+["Algeria","dz","Africa","N","Arabic"],["Angola","ao","Africa","S","Portuguese"],["Benin","bj","Africa","N","French"],
+["Botswana","bw","Africa","S","English"],["Burkina Faso","bf","Africa","N","French"],["Burundi","bi","Africa","S","Kirundi"],
+["Cameroon","cm","Africa","N","French"],["Cape Verde","cv","Africa","N","Portuguese"],["Central African Republic","cf","Africa","N","French"],
+["Chad","td","Africa","N","Arabic"],["Comoros","km","Africa","S","Comorian"],["Republic of the Congo","cg","Africa","S","French"],
+["DR Congo","cd","Africa","S","French"],["Djibouti","dj","Africa","N","French"],["Egypt","eg","Africa","N","Arabic"],
+["Equatorial Guinea","gq","Africa","N","Spanish"],["Eritrea","er","Africa","N","Tigrinya"],["Eswatini","sz","Africa","S","Swazi"],
+["Ethiopia","et","Africa","N","Amharic"],["Gabon","ga","Africa","N","French"],["Gambia","gm","Africa","N","English"],
+["Ghana","gh","Africa","N","English"],["Guinea","gn","Africa","N","French"],["Guinea-Bissau","gw","Africa","N","Portuguese"],
+["Ivory Coast","ci","Africa","N","French"],["Kenya","ke","Africa","S","Swahili"],["Lesotho","ls","Africa","S","Sesotho"],
+["Liberia","lr","Africa","N","English"],["Libya","ly","Africa","N","Arabic"],["Madagascar","mg","Africa","S","Malagasy"],
+["Malawi","mw","Africa","S","Chichewa"],["Mali","ml","Africa","N","French"],["Mauritania","mr","Africa","N","Arabic"],
+["Mauritius","mu","Africa","S","English"],["Morocco","ma","Africa","N","Arabic"],["Mozambique","mz","Africa","S","Portuguese"],
+["Namibia","na","Africa","S","English"],["Niger","ne","Africa","N","French"],["Nigeria","ng","Africa","N","English"],
+["Rwanda","rw","Africa","S","Kinyarwanda"],["Senegal","sn","Africa","N","French"],["Seychelles","sc","Africa","S","Seychellois Creole"],
+["Sierra Leone","sl","Africa","N","English"],["Somalia","so","Africa","N","Somali"],["South Africa","za","Africa","S","Zulu"],
+["South Sudan","ss","Africa","N","English"],["Sudan","sd","Africa","N","Arabic"],["Tanzania","tz","Africa","S","Swahili"],
+["Togo","tg","Africa","N","French"],["Tunisia","tn","Africa","N","Arabic"],["Uganda","ug","Africa","N","English"],
+["Zambia","zm","Africa","S","English"],["Zimbabwe","zw","Africa","S","Shona"],
+["Afghanistan","af","Asia","N","Pashto"],["Armenia","am","Asia","N","Armenian"],["Azerbaijan","az","Asia","N","Azerbaijani"],
+["Bahrain","bh","Asia","N","Arabic"],["Bangladesh","bd","Asia","N","Bengali"],["Bhutan","bt","Asia","N","Dzongkha"],
+["Brunei","bn","Asia","N","Malay"],["Cambodia","kh","Asia","N","Khmer"],["China","cn","Asia","N","Mandarin"],
+["Cyprus","cy","Asia","N","Greek"],["Georgia","ge","Asia","N","Georgian"],["India","in","Asia","N","Hindi"],
+["Indonesia","id","Asia","S","Indonesian"],["Iran","ir","Asia","N","Persian"],["Iraq","iq","Asia","N","Arabic"],
+["Israel","il","Asia","N","Hebrew"],["Japan","jp","Asia","N","Japanese"],["Jordan","jo","Asia","N","Arabic"],
+["Kazakhstan","kz","Asia","N","Kazakh"],["Kuwait","kw","Asia","N","Arabic"],["Kyrgyzstan","kg","Asia","N","Kyrgyz"],
+["Laos","la","Asia","N","Lao"],["Lebanon","lb","Asia","N","Arabic"],["Malaysia","my","Asia","N","Malay"],
+["Maldives","mv","Asia","N","Dhivehi"],["Mongolia","mn","Asia","N","Mongolian"],["Myanmar","mm","Asia","N","Burmese"],
+["Nepal","np","Asia","N","Nepali"],["North Korea","kp","Asia","N","Korean"],["Oman","om","Asia","N","Arabic"],
+["Pakistan","pk","Asia","N","Urdu"],["Philippines","ph","Asia","N","Filipino"],["Qatar","qa","Asia","N","Arabic"],
+["Saudi Arabia","sa","Asia","N","Arabic"],["Singapore","sg","Asia","N","English"],["South Korea","kr","Asia","N","Korean"],
+["Sri Lanka","lk","Asia","N","Sinhala"],["Syria","sy","Asia","N","Arabic"],["Taiwan","tw","Asia","N","Mandarin"],
+["Tajikistan","tj","Asia","N","Tajik"],["Thailand","th","Asia","N","Thai"],["Timor-Leste","tl","Asia","S","Tetum"],
+["Turkey","tr","Asia","N","Turkish"],["Turkmenistan","tm","Asia","N","Turkmen"],["United Arab Emirates","ae","Asia","N","Arabic"],
+["Uzbekistan","uz","Asia","N","Uzbek"],["Vietnam","vn","Asia","N","Vietnamese"],["Yemen","ye","Asia","N","Arabic"],
+["Albania","al","Europe","N","Albanian"],["Andorra","ad","Europe","N","Catalan"],["Austria","at","Europe","N","German"],
+["Belarus","by","Europe","N","Belarusian"],["Belgium","be","Europe","N","Dutch"],["Bosnia and Herzegovina","ba","Europe","N","Bosnian"],
+["Bulgaria","bg","Europe","N","Bulgarian"],["Croatia","hr","Europe","N","Croatian"],["Czechia","cz","Europe","N","Czech"],
+["Denmark","dk","Europe","N","Danish"],["Estonia","ee","Europe","N","Estonian"],["Finland","fi","Europe","N","Finnish"],
+["France","fr","Europe","N","French"],["Germany","de","Europe","N","German"],["Greece","gr","Europe","N","Greek"],
+["Hungary","hu","Europe","N","Hungarian"],["Iceland","is","Europe","N","Icelandic"],["Ireland","ie","Europe","N","English"],
+["Italy","it","Europe","N","Italian"],["Kosovo","xk","Europe","N","Albanian"],["Latvia","lv","Europe","N","Latvian"],
+["Liechtenstein","li","Europe","N","German"],["Lithuania","lt","Europe","N","Lithuanian"],["Luxembourg","lu","Europe","N","Luxembourgish"],
+["Malta","mt","Europe","N","Maltese"],["Moldova","md","Europe","N","Romanian"],["Monaco","mc","Europe","N","French"],
+["Montenegro","me","Europe","N","Montenegrin"],["Netherlands","nl","Europe","N","Dutch"],["North Macedonia","mk","Europe","N","Macedonian"],
+["Norway","no","Europe","N","Norwegian"],["Poland","pl","Europe","N","Polish"],["Portugal","pt","Europe","N","Portuguese"],
+["Romania","ro","Europe","N","Romanian"],["Russia","ru","Europe","N","Russian"],["San Marino","sm","Europe","N","Italian"],
+["Serbia","rs","Europe","N","Serbian"],["Slovakia","sk","Europe","N","Slovak"],["Slovenia","si","Europe","N","Slovenian"],
+["Spain","es","Europe","N","Spanish"],["Sweden","se","Europe","N","Swedish"],["Switzerland","ch","Europe","N","German"],
+["Ukraine","ua","Europe","N","Ukrainian"],["United Kingdom","gb","Europe","N","English"],["Vatican City","va","Europe","N","Italian"],
+["Antigua and Barbuda","ag","North America","N","English"],["Bahamas","bs","North America","N","English"],
+["Barbados","bb","North America","N","English"],["Belize","bz","North America","N","English"],["Canada","ca","North America","N","English"],
+["Costa Rica","cr","North America","N","Spanish"],["Cuba","cu","North America","N","Spanish"],["Dominica","dm","North America","N","English"],
+["Dominican Republic","do","North America","N","Spanish"],["El Salvador","sv","North America","N","Spanish"],
+["Grenada","gd","North America","N","English"],["Guatemala","gt","North America","N","Spanish"],["Haiti","ht","North America","N","Haitian Creole"],
+["Honduras","hn","North America","N","Spanish"],["Jamaica","jm","North America","N","English"],["Mexico","mx","North America","N","Spanish"],
+["Nicaragua","ni","North America","N","Spanish"],["Panama","pa","North America","N","Spanish"],
+["Saint Kitts and Nevis","kn","North America","N","English"],["Saint Lucia","lc","North America","N","English"],
+["Saint Vincent and the Grenadines","vc","North America","N","English"],["Trinidad and Tobago","tt","North America","N","English"],
+["United States","us","North America","N","English"],
+["Argentina","ar","South America","S","Spanish"],["Bolivia","bo","South America","S","Spanish"],["Brazil","br","South America","S","Portuguese"],
+["Chile","cl","South America","S","Spanish"],["Colombia","co","South America","N","Spanish"],["Ecuador","ec","South America","S","Spanish"],
+["Guyana","gy","South America","N","English"],["Paraguay","py","South America","S","Spanish"],["Peru","pe","South America","S","Spanish"],
+["Suriname","sr","South America","N","Dutch"],["Uruguay","uy","South America","S","Spanish"],["Venezuela","ve","South America","N","Spanish"],
+["Australia","au","Oceania","S","English"],["Fiji","fj","Oceania","S","English"],["Kiribati","ki","Oceania","S","English"],
+["Marshall Islands","mh","Oceania","N","English"],["Micronesia","fm","Oceania","N","English"],["Nauru","nr","Oceania","S","Nauruan"],
+["New Zealand","nz","Oceania","S","English"],["Palau","pw","Oceania","N","Palauan"],["Papua New Guinea","pg","Oceania","S","Tok Pisin"],
+["Samoa","ws","Oceania","S","Samoan"],["Solomon Islands","sb","Oceania","S","English"],["Tonga","to","Oceania","S","Tongan"],
+["Tuvalu","tv","Oceania","S","Tuvaluan"],["Vanuatu","vu","Oceania","S","Bislama"]
+];
+const COUNTRIES = RAW.map(([name,code,continent,hemi,lang])=>({name,code,continent,hemi,lang}));
+const NAME_LOOKUP = {};
+const CODE_LOOKUP = {};
+COUNTRIES.forEach(c=>{ NAME_LOOKUP[c.name.toLowerCase()] = c; CODE_LOOKUP[c.code] = c; });
+const UNIQUE_LANGS = [...new Set(COUNTRIES.map(c=>c.lang))].sort();
+
+// ================= Geo data for rotation-eligible countries =================
+const GEO_DATA = {
+  eg:{lat:30.04,lng:31.24,neighbors:["ly","sd","il"]},
+  ma:{lat:34.02,lng:-6.84,neighbors:["dz"]},
+  dz:{lat:36.75,lng:3.06,neighbors:["ma","tn","ly","ne","ml","mr"]},
+  tn:{lat:36.80,lng:10.18,neighbors:["dz","ly"]},
+  ly:{lat:32.87,lng:13.19,neighbors:["tn","dz","ne","td","sd","eg"]},
+  sd:{lat:15.50,lng:32.55,neighbors:["eg","ly","td","cf","ss","et","er"]},
+  et:{lat:9.03,lng:38.74,neighbors:["er","dj","so","ke","ss","sd"]},
+  ke:{lat:-1.29,lng:36.82,neighbors:["et","so","ug","tz"]},
+  ng:{lat:9.08,lng:7.40,neighbors:["bj","ne","td","cm"]},
+  gh:{lat:5.60,lng:-0.19,neighbors:["ci","bf","tg"]},
+  za:{lat:-25.75,lng:28.19,neighbors:["na","bw","zw","mz","sz","ls"]},
+  na:{lat:-22.56,lng:17.08,neighbors:["za","bw","zm","ao"]},
+  tz:{lat:-6.17,lng:35.74,neighbors:["ke","ug","rw","bi","cd","zm","mw","mz"]},
+  cd:{lat:-4.32,lng:15.31,neighbors:["cg","cf","ss","ug","rw","bi","tz","zm","ao"]},
+  sn:{lat:14.72,lng:-17.47,neighbors:["mr","ml","gn","gw","gm"]},
+  ml:{lat:12.65,lng:-8.00,neighbors:["dz","ne","bf","ci","gn","sn","mr"]},
+  zm:{lat:-15.39,lng:28.32,neighbors:["cd","tz","mw","mz","zw","bw","na","ao"]},
+  zw:{lat:-17.83,lng:31.05,neighbors:["za","bw","zm","mz"]},
+  mz:{lat:-25.97,lng:32.58,neighbors:["tz","mw","zm","zw","za","sz"]},
+  ao:{lat:-8.84,lng:13.23,neighbors:["cd","zm","na","cg"]},
+  ug:{lat:0.35,lng:32.58,neighbors:["ke","ss","cd","rw","tz"]},
+  cm:{lat:3.85,lng:11.50,neighbors:["ng","td","cf","cg","ga","gq"]},
+  cn:{lat:39.90,lng:116.40,neighbors:["ru","mn","kz","kg","tj","af","pk","in","np","bt","mm","la","vn","kp"]},
+  in:{lat:28.61,lng:77.21,neighbors:["pk","cn","np","bt","mm","bd"]},
+  jp:{lat:35.68,lng:139.69,neighbors:[]},
+  kr:{lat:37.57,lng:126.98,neighbors:["kp"]},
+  kp:{lat:39.03,lng:125.75,neighbors:["cn","kr","ru"]},
+  th:{lat:13.75,lng:100.50,neighbors:["mm","la","kh","my"]},
+  vn:{lat:21.03,lng:105.85,neighbors:["cn","la","kh"]},
+  id:{lat:-6.21,lng:106.85,neighbors:["my","pg","tl"]},
+  my:{lat:3.15,lng:101.69,neighbors:["th","id","bn"]},
+  sa:{lat:24.71,lng:46.68,neighbors:["jo","iq","kw","qa","ae","om","ye"]},
+  ir:{lat:35.69,lng:51.39,neighbors:["iq","tr","am","az","tm","af","pk"]},
+  iq:{lat:33.31,lng:44.36,neighbors:["ir","tr","sy","jo","sa","kw"]},
+  tr:{lat:39.93,lng:32.86,neighbors:["gr","bg","ge","am","az","ir","iq","sy"]},
+  pk:{lat:33.68,lng:73.05,neighbors:["af","ir","in","cn"]},
+  af:{lat:34.53,lng:69.17,neighbors:["ir","tm","uz","tj","cn","pk"]},
+  mn:{lat:47.92,lng:106.92,neighbors:["ru","cn"]},
+  kz:{lat:51.16,lng:71.47,neighbors:["ru","cn","kg","uz","tm"]},
+  il:{lat:31.77,lng:35.21,neighbors:["eg","jo","lb","sy"]},
+  jo:{lat:31.95,lng:35.93,neighbors:["sy","iq","sa","il"]},
+  ph:{lat:14.60,lng:120.98,neighbors:[]},
+  mm:{lat:16.87,lng:96.20,neighbors:["in","cn","la","th","bd"]},
+  fr:{lat:48.85,lng:2.35,neighbors:["es","ad","mc","it","ch","de","lu","be"]},
+  de:{lat:52.52,lng:13.40,neighbors:["dk","pl","cz","at","ch","fr","lu","be","nl"]},
+  es:{lat:40.42,lng:-3.70,neighbors:["pt","fr","ad"]},
+  it:{lat:41.90,lng:12.50,neighbors:["fr","ch","at","si","sm","va"]},
+  gb:{lat:51.51,lng:-0.13,neighbors:["ie"]},
+  ie:{lat:53.35,lng:-6.26,neighbors:["gb"]},
+  pl:{lat:52.23,lng:21.01,neighbors:["de","cz","sk","ua","by","lt","ru"]},
+  ua:{lat:50.45,lng:30.52,neighbors:["pl","sk","hu","ro","md","ru","by"]},
+  ru:{lat:55.75,lng:37.62,neighbors:["no","fi","ee","lv","lt","pl","by","ua","ge","az","kz","mn","cn","kp"]},
+  se:{lat:59.33,lng:18.06,neighbors:["no","fi"]},
+  no:{lat:59.91,lng:10.75,neighbors:["se","fi","ru"]},
+  fi:{lat:60.17,lng:24.94,neighbors:["se","no","ru"]},
+  gr:{lat:37.98,lng:23.73,neighbors:["al","mk","bg","tr"]},
+  pt:{lat:38.72,lng:-9.14,neighbors:["es"]},
+  ch:{lat:46.95,lng:7.45,neighbors:["fr","de","at","li","it"]},
+  at:{lat:48.21,lng:16.37,neighbors:["de","cz","sk","hu","si","it","ch","li"]},
+  nl:{lat:52.37,lng:4.90,neighbors:["de","be"]},
+  be:{lat:50.85,lng:4.35,neighbors:["fr","nl","de","lu"]},
+  ro:{lat:44.43,lng:26.10,neighbors:["hu","ua","md","bg","rs"]},
+  hu:{lat:47.50,lng:19.04,neighbors:["at","sk","ua","ro","rs","hr","si"]},
+  rs:{lat:44.79,lng:20.45,neighbors:["hu","ro","bg","mk","xk","me","ba","hr"]},
+  cz:{lat:50.08,lng:14.44,neighbors:["de","pl","sk","at"]},
+  dk:{lat:55.68,lng:12.57,neighbors:["de"]},
+  bg:{lat:42.70,lng:23.32,neighbors:["ro","rs","mk","gr","tr"]},
+  hr:{lat:45.81,lng:15.98,neighbors:["si","hu","rs","ba","me"]},
+  ca:{lat:45.42,lng:-75.70,neighbors:["us"]},
+  us:{lat:38.90,lng:-77.04,neighbors:["ca","mx"]},
+  mx:{lat:19.43,lng:-99.13,neighbors:["us","gt","bz"]},
+  gt:{lat:14.63,lng:-90.51,neighbors:["mx","bz","sv","hn"]},
+  cu:{lat:23.13,lng:-82.38,neighbors:[]},
+  pa:{lat:8.98,lng:-79.52,neighbors:["cr","co"]},
+  cr:{lat:9.93,lng:-84.08,neighbors:["ni","pa"]},
+  hn:{lat:14.09,lng:-87.20,neighbors:["gt","sv","ni"]},
+  ni:{lat:12.11,lng:-86.24,neighbors:["hn","cr"]},
+  br:{lat:-15.79,lng:-47.88,neighbors:["ar","uy","py","bo","pe","co","ve","gy","sr"]},
+  ar:{lat:-34.60,lng:-58.38,neighbors:["cl","bo","py","br","uy"]},
+  cl:{lat:-33.45,lng:-70.67,neighbors:["pe","bo","ar"]},
+  co:{lat:4.71,lng:-74.07,neighbors:["pa","ve","br","pe","ec"]},
+  pe:{lat:-12.05,lng:-77.04,neighbors:["ec","co","br","bo","cl"]},
+  ve:{lat:10.49,lng:-66.88,neighbors:["co","br","gy"]},
+  ec:{lat:-0.19,lng:-78.47,neighbors:["co","pe"]},
+  bo:{lat:-16.50,lng:-68.15,neighbors:["pe","br","py","ar","cl"]},
+  uy:{lat:-34.90,lng:-56.16,neighbors:["ar","br"]},
+  py:{lat:-25.30,lng:-57.64,neighbors:["ar","br","bo"]},
+  au:{lat:-35.28,lng:149.13,neighbors:[]},
+  nz:{lat:-41.29,lng:174.78,neighbors:[]}
+};
+const ROTATION_CODES = Object.keys(GEO_DATA);
+
+const MAX_FLAG_TRIES = 5;
+const MAX_MAP_TRIES = 3;
+const MAP_WIN_KM = 700;
+const EPOCH = Date.UTC(2024,0,1);
+
+// ================= Date / puzzle index =================
+function localDateParts(){ const d = new Date(); return {y:d.getFullYear(), m:d.getMonth(), day:d.getDate()}; }
+function todayKey(){ const {y,m,day}=localDateParts(); return `${y}-${String(m+1).padStart(2,'0')}-${String(day).padStart(2,'0')}`; }
+function dayIndex(){ const {y,m,day}=localDateParts(); return Math.floor((Date.UTC(y,m,day)-EPOCH)/86400000); }
+function nextMidnight(){ const {y,m,day}=localDateParts(); return new Date(y,m,day+1,0,0,0,0); }
+function fmtDate(){ return new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}); }
+
+let idx = ((dayIndex() % ROTATION_CODES.length) + ROTATION_CODES.length) % ROTATION_CODES.length;
+let targetCode = ROTATION_CODES[idx];
+let target = CODE_LOOKUP[targetCode];
+let geo = GEO_DATA[targetCode];
+let issueNo = dayIndex() + 1;
+let currentKey = todayKey();
+
+function freshState(){
+  return {
+    stage:'flag',
+    flag:{guesses:[], status:'playing'},
+    map:{attempts:[], status:'playing'},
+    neighbors:{codes:(GEO_DATA[targetCode].neighbors||[]).slice(), index:0, results:[], status: (GEO_DATA[targetCode].neighbors||[]).length===0 ? 'done' : 'playing'},
+    language:{guesses:[], status:'playing'}
+  };
+}
+let state = freshState();
+
+// ================= DOM refs =================
+const $ = (id)=>document.getElementById(id);
+const toastEl = $('toast');
+function showToast(msg){ toastEl.textContent=msg; toastEl.classList.add('show'); setTimeout(()=>toastEl.classList.remove('show'),1800); }
+
+// ================= Storage =================
+async function loadGame(){
+  try{ const res = await window.storage.get('game:'+currentKey, false); if(res && res.value) state = JSON.parse(res.value); }
+  catch(e){ /* no saved game */ }
+  if(!state.language) state.language = {guesses:[], status:'playing'};
+}
+async function saveGame(){
+  try{ await window.storage.set('game:'+currentKey, JSON.stringify(state), false); } catch(e){ console.error(e); }
+}
+async function loadStats(){
+  try{ const res = await window.storage.get('stats', false); if(res && res.value) return JSON.parse(res.value); }
+  catch(e){}
+  return {played:0, wins:0, currentStreak:0, maxStreak:0, dist:[0,0,0,0,0]};
+}
+async function saveStats(s){ try{ await window.storage.set('stats', JSON.stringify(s), false); }catch(e){console.error(e);} }
+async function recordFlagCompletion(won, tries){
+  const s = await loadStats();
+  s.played += 1;
+  if(won){ s.wins+=1; s.currentStreak+=1; s.maxStreak=Math.max(s.maxStreak,s.currentStreak); s.dist[tries-1]=(s.dist[tries-1]||0)+1; }
+  else { s.currentStreak = 0; }
+  await saveStats(s);
+}
+
+// ================= Generic autocomplete helper =================
+function makeAutocomplete(inputEl, listEl, sourceItems, onPick, excludeSet){
+  let filtered = [];
+  let activeIndex = -1;
+  function close(){ listEl.hidden = true; listEl.innerHTML=''; activeIndex=-1; }
+  function update(){
+    const val = inputEl.value.trim().toLowerCase();
+    if(!val){ close(); return; }
+    filtered = sourceItems
+      .filter(name => name.toLowerCase().includes(val) && !(excludeSet && excludeSet().has(name.toLowerCase())))
+      .sort((a,b)=>{
+        const av=a.toLowerCase().indexOf(val), bv=b.toLowerCase().indexOf(val);
+        if(av!==bv) return av-bv;
+        return a.length-b.length;
+      }).slice(0,8);
+    if(filtered.length===0){ close(); return; }
+    listEl.innerHTML = filtered.map((n,i)=>`<div data-i="${i}">${n}</div>`).join('');
+    listEl.hidden = false; activeIndex=-1;
+    Array.from(listEl.children).forEach((el,i)=>{
+      el.addEventListener('mousedown',(e)=>{ e.preventDefault(); pick(i); });
+    });
+  }
+  function pick(i){ if(!filtered[i]) return; inputEl.value = filtered[i]; close(); onPick && onPick(filtered[i]); }
+  inputEl.addEventListener('input', update);
+  inputEl.addEventListener('keydown',(e)=>{
+    if(listEl.hidden) return;
+    const items = Array.from(listEl.children);
+    if(e.key==='ArrowDown'){ e.preventDefault(); activeIndex=Math.min(activeIndex+1, items.length-1); items.forEach((el,i)=>el.classList.toggle('active', i===activeIndex)); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); activeIndex=Math.max(activeIndex-1,0); items.forEach((el,i)=>el.classList.toggle('active', i===activeIndex)); }
+    else if(e.key==='Escape'){ close(); }
+    else if(e.key==='Enter' && activeIndex>=0){ e.preventDefault(); pick(activeIndex); }
+  });
+  document.addEventListener('click',(e)=>{ if(!listEl.contains(e.target) && e.target!==inputEl) close(); });
+  return { close };
+}
+function shakeEl(el){ el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
+
+// ================= Stage: Flag =================
+const flagImg=$('flagImg'), triesTrack=$('triesTrack'), flagForm=$('flagForm'), flagInput=$('flagInput'),
+  flagAutocomplete=$('flagAutocomplete'), flagMsg=$('flagMsg'), flagRows=$('flagRows'),
+  flagSubmitBtn=$('flagSubmitBtn'), flagNextBtn=$('flagNextBtn'), flagBadgeWrap=$('flagBadgeWrap');
+
+const flagAC = makeAutocomplete(flagInput, flagAutocomplete, COUNTRIES.map(c=>c.name),
+  ()=>{}, ()=> new Set(state.flag.guesses.map(g=>g.name.toLowerCase())));
+
+function renderFlagStage(){
+  flagImg.src = `https://flagcdn.com/w640/${target.code}.png`;
+  flagImg.alt = state.flag.status==='playing' ? "Today's mystery flag" : target.name;
+  triesTrack.innerHTML = '';
+  for(let i=0;i<MAX_FLAG_TRIES;i++){
+    const div=document.createElement('div'); div.className='stub';
+    const g=state.flag.guesses[i];
+    if(g) div.classList.add(g.correct?'hit':'miss');
+    triesTrack.appendChild(div);
+  }
+  flagRows.innerHTML = state.flag.guesses.map((g,i)=>{
+    if(g.correct) return `<div class="row"><span class="idx">${i+1}</span><span class="name">${g.name}</span><span class="tags"><span class="tag correct">Correct ✓</span></span></div>`;
+    return `<div class="row"><span class="idx">${i+1}</span><span class="name">${g.name}</span><span class="tags">
+      <span class="tag ${g.continentMatch?'yes':'no'}">${g.continent}</span>
+      <span class="tag ${g.hemiMatch?'yes':'no'}">${g.hemi==='N'?'North':'South'}</span></span></div>`;
+  }).join('');
+
+  const done = state.flag.status !== 'playing';
+  flagInput.disabled = done; flagSubmitBtn.disabled = done;
+  flagNextBtn.hidden = !done;
+  if(done){
+    flagBadgeWrap.innerHTML = `<span class="badge ${state.flag.status==='won'?'win':'lose'}">${state.flag.status==='won' ? 'Solved · '+state.flag.guesses.length+'/'+MAX_FLAG_TRIES : 'Not solved · '+target.name}</span>`;
+  } else {
+    flagBadgeWrap.innerHTML = '';
+  }
+}
+
+flagForm.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  if(state.flag.status!=='playing') return;
+  const raw = flagInput.value.trim();
+  if(!raw) return;
+  const match = NAME_LOOKUP[raw.toLowerCase()];
+  if(!match){ flagMsg.textContent='Not a recognised country name — pick one from the list.'; shakeEl(flagInput); return; }
+  if(state.flag.guesses.some(g=>g.name.toLowerCase()===match.name.toLowerCase())){ flagMsg.textContent='Already tried that one.'; shakeEl(flagInput); return; }
+  flagMsg.textContent=''; flagAC.close();
+  const correct = match.code===target.code;
+  state.flag.guesses.push({name:match.name, continent:match.continent, hemi:match.hemi,
+    continentMatch:match.continent===target.continent, hemiMatch:match.hemi===target.hemi, correct});
+  flagInput.value='';
+  if(correct) state.flag.status='won';
+  else if(state.flag.guesses.length>=MAX_FLAG_TRIES) state.flag.status='lost';
+  await saveGame();
+  if(state.flag.status!=='playing') await recordFlagCompletion(state.flag.status==='won', state.flag.guesses.length);
+  renderFlagStage();
+});
+
+flagNextBtn.addEventListener('click', ()=>{ goToStage('map'); });
+
+// ================= Stage: Map =================
+const mapWrap=$('mapWrap'), pinsLayer=$('pinsLayer'), mapFeedback=$('mapFeedback'),
+  mapAttemptsTrack=$('mapAttemptsTrack'), mapNextBtn=$('mapNextBtn'), mapTargetName=$('mapTargetName');
+
+function toRad(d){ return d*Math.PI/180; }
+function haversineKm(lat1,lng1,lat2,lng2){
+  const R=6371;
+  const dLat=toRad(lat2-lat1), dLng=toRad(lng2-lng1);
+  const a=Math.sin(dLat/2)**2 + Math.cos(toRad(lat1))*Math.cos(toRad(lat2))*Math.sin(dLng/2)**2;
+  return R*2*Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+}
+function bearingDeg(lat1,lng1,lat2,lng2){
+  const y=Math.sin(toRad(lng2-lng1))*Math.cos(toRad(lat2));
+  const x=Math.cos(toRad(lat1))*Math.sin(toRad(lat2)) - Math.sin(toRad(lat1))*Math.cos(toRad(lat2))*Math.cos(toRad(lng2-lng1));
+  return (toRad === toRad) ? ((Math.atan2(y,x)*180/Math.PI)+360)%360 : 0;
+}
+function compassFromDeg(deg){
+  const dirs=['N','NE','E','SE','S','SW','W','NW'];
+  return dirs[Math.round(deg/45)%8];
+}
+function pinSVG(color){
+  return `<svg viewBox="0 0 24 24"><path fill="${color}" d="M12 0C7.6 0 4 3.6 4 8c0 6 8 16 8 16s8-10 8-16c0-4.4-3.6-8-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z"/></svg>`;
+}
+function placePin(fx, fy, color){
+  const pin=document.createElement('div');
+  pin.className='pin';
+  pin.style.left=(fx*100)+'%';
+  pin.style.top=(fy*100)+'%';
+  pin.innerHTML=pinSVG(color);
+  pinsLayer.appendChild(pin);
+}
+
+function renderMapStage(){
+  mapTargetName.textContent = state.flag.status==='won' ? target.name : "today's country";
+  pinsLayer.innerHTML='';
+  mapAttemptsTrack.innerHTML='';
+  for(let i=0;i<MAX_MAP_TRIES;i++){
+    const div=document.createElement('div'); div.className='stub';
+    const a=state.map.attempts[i];
+    if(a) div.classList.add(a.win?'hit':'miss');
+    mapAttemptsTrack.appendChild(div);
+  }
+  state.map.attempts.forEach(a=>placePin(a.fx, a.fy, a.win ? '#4C7A5E' : '#B24B44'));
+  const done = state.map.status!=='playing';
+  if(done){
+    const tfx=(geo.lng+180)/360, tfy=(90-geo.lat)/180;
+    placePin(tfx, tfy, '#0F2438');
+    mapNextBtn.hidden=false;
+    mapWrap.style.cursor='default';
+    const last = state.map.attempts[state.map.attempts.length-1];
+    if(state.map.status==='won'){
+      mapFeedback.innerHTML = `🎯 Nailed it — about ${Math.round(last.distanceKm)} km away.`;
+    } else {
+      mapFeedback.innerHTML = `The dark pin marks ${target.name}. Best try: ${Math.round(Math.min(...state.map.attempts.map(a=>a.distanceKm)))} km off.`;
+    }
+  } else {
+    mapNextBtn.hidden=true;
+    mapWrap.style.cursor='crosshair';
+    if(state.map.attempts.length===0){
+      mapFeedback.textContent='Click anywhere on the map to drop your first pin.';
+    } else {
+      const last=state.map.attempts[state.map.attempts.length-1];
+      const arrow = { N:'↑',NE:'↗',E:'→',SE:'↘',S:'↓',SW:'↙',W:'←',NW:'↖' }[last.dir] || '•';
+      mapFeedback.innerHTML = `<span class="arrow">${arrow}</span> ${Math.round(last.distanceKm)} km away, head ${last.dir}. ${MAX_MAP_TRIES-state.map.attempts.length} ${state.map.attempts.length===MAX_MAP_TRIES-1?'try':'tries'} left.`;
+    }
+  }
+}
+
+mapWrap.addEventListener('click', async (e)=>{
+  if(state.map.status!=='playing') return;
+  const rect = mapWrap.getBoundingClientRect();
+  const fx = (e.clientX-rect.left)/rect.width;
+  const fy = (e.clientY-rect.top)/rect.height;
+  const lng = fx*360-180, lat = 90-fy*180;
+  const dist = haversineKm(lat,lng, geo.lat, geo.lng);
+  const dir = compassFromDeg(bearingDeg(lat,lng, geo.lat, geo.lng));
+  const win = dist <= MAP_WIN_KM;
+  state.map.attempts.push({fx,fy,lat,lng,distanceKm:dist,dir,win});
+  if(win) state.map.status='won';
+  else if(state.map.attempts.length>=MAX_MAP_TRIES) state.map.status='lost';
+  await saveGame();
+  renderMapStage();
+});
+
+mapNextBtn.addEventListener('click', ()=>{ goToStage('neighbors'); });
+
+// ================= Stage: Neighbours =================
+const neighborContent=$('neighborContent'), neighborSub=$('neighborSub');
+
+function renderNeighborsStage(){
+  const n = state.neighbors;
+  if(n.codes.length===0){
+    neighborSub.textContent = "This country has no land neighbours.";
+    neighborContent.innerHTML = `<div class="no-neighbors">Nothing to guess here — it's surrounded by water.</div>
+      <button class="btn primary full" id="neighborNextBtn">Next: Language →</button>`;
+    $('neighborNextBtn').addEventListener('click', ()=>goToStage('language'));
+    return;
+  }
+  neighborSub.textContent = `Countries that share a land border with ${state.flag.status==='won' ? target.name : "today's answer"}.`;
+
+  if(n.index >= n.codes.length){
+    const correctCount = n.results.filter(r=>r.correct).length;
+    neighborContent.innerHTML = `
+      <div class="neighbor-result correct" style="background:rgba(184,147,76,0.15);color:var(--brass);">
+        Identified ${correctCount} of ${n.codes.length} neighbours.
+      </div>
+      <button class="btn primary full" id="neighborNextBtn">Next: Language →</button>`;
+    $('neighborNextBtn').addEventListener('click', ()=>goToStage('language'));
+    return;
+  }
+
+  const neighborCode = n.codes[n.index];
+  const neighborCountry = CODE_LOOKUP[neighborCode];
+  const alreadyAnswered = n.results.length > n.index;
+  const resultForThis = n.results[n.index];
+
+  neighborContent.innerHTML = `
+    <div class="neighbor-progress">Neighbour ${n.index+1} of ${n.codes.length}</div>
+    <div class="neighbor-flag"><img src="https://flagcdn.com/w640/${neighborCode}.png" alt="Neighbouring flag"></div>
+    <form class="guess-form" id="neighborForm" autocomplete="off">
+      <div class="input-wrap">
+        <input type="text" id="neighborInput" placeholder="Name this neighbour…" autocomplete="off" ${alreadyAnswered?'disabled':''}>
+        <div class="autocomplete" id="neighborAutocomplete" hidden></div>
+      </div>
+      <button type="submit" class="btn primary" id="neighborSubmitBtn" ${alreadyAnswered?'disabled':''}>Guess</button>
+    </form>
+    <div class="form-msg" id="neighborMsg"></div>
+    ${alreadyAnswered ? `<div class="neighbor-result ${resultForThis.correct?'correct':'wrong'}">${resultForThis.correct ? 'Correct — '+neighborCountry.name : 'Not quite — it was '+neighborCountry.name}</div>
+      <button class="btn primary full" id="neighborAdvanceBtn">${n.index+1 < n.codes.length ? 'Next neighbour →' : 'Next: Language →'}</button>` : ''}
+  `;
+
+  const nInput=$('neighborInput'), nList=$('neighborAutocomplete'), nForm=$('neighborForm'), nMsg=$('neighborMsg');
+  makeAutocomplete(nInput, nList, COUNTRIES.map(c=>c.name), ()=>{}, ()=> new Set());
+
+  if(!alreadyAnswered){
+    nForm.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const raw = nInput.value.trim();
+      if(!raw) return;
+      const match = NAME_LOOKUP[raw.toLowerCase()];
+      if(!match){ nMsg.textContent='Not a recognised country name.'; shakeEl(nInput); return; }
+      const correct = match.code === neighborCode;
+      n.results.push({code:neighborCode, correct});
+      await saveGame();
+      renderNeighborsStage();
+    });
+  }
+  const advanceBtn = $('neighborAdvanceBtn');
+  if(advanceBtn){
+    advanceBtn.addEventListener('click', async ()=>{
+      n.index += 1;
+      if(n.index >= n.codes.length) n.status='done';
+      await saveGame();
+      renderNeighborsStage();
+    });
+  }
+}
+
+// ================= Stage: Summary =================
+function renderSummaryStage(){
+  $('sumFlag').textContent = state.flag.status==='won' ? `${state.flag.guesses.length}/${MAX_FLAG_TRIES}` : `✕ (${target.name})`;
+  $('sumFlag').className = 'value ' + (state.flag.status==='won' ? 'good' : 'bad');
+
+  if(state.map.attempts.length===0){
+    $('sumMap').textContent = '—'; $('sumMap').className='value';
+  } else {
+    const best = Math.min(...state.map.attempts.map(a=>a.distanceKm));
+    $('sumMap').textContent = state.map.status==='won' ? `Within ${Math.round(best)} km` : `Missed · ${Math.round(best)} km best`;
+    $('sumMap').className = 'value ' + (state.map.status==='won' ? 'good' : 'bad');
+  }
+
+  if(state.neighbors.codes.length===0){
+    $('sumNeighbors').textContent='No land borders'; $('sumNeighbors').className='value';
+  } else {
+    const correctCount = state.neighbors.results.filter(r=>r.correct).length;
+    $('sumNeighbors').textContent = `${correctCount}/${state.neighbors.codes.length}`;
+    $('sumNeighbors').className = 'value ' + (correctCount===state.neighbors.codes.length ? 'good' : (correctCount===0?'bad':''));
+  }
+
+  if(state.language.guesses.length===0){
+    $('sumLang').textContent='—'; $('sumLang').className='value';
+  } else {
+    $('sumLang').textContent = state.language.status==='won' ? `${target.lang} ✓ (${state.language.guesses.length}/${MAX_LANG_TRIES})` : `✕ (${target.lang})`;
+    $('sumLang').className = 'value ' + (state.language.status==='won' ? 'good' : 'bad');
+  }
+}
+
+$('shareBtn').addEventListener('click', async ()=>{
+  const flagLines = state.flag.guesses.map(g=> g.correct ? '🟩🟩' : (g.continentMatch?'🟫':'⬛')+(g.hemiMatch?'🟦':'⬛'));
+  const mapLine = state.map.attempts.length ? (state.map.status==='won' ? '🎯' : '📍') + ' ' + Math.round(Math.min(...state.map.attempts.map(a=>a.distanceKm))) + 'km' : '—';
+  const neighborLine = state.neighbors.codes.length ? state.neighbors.results.map(r=>r.correct?'✅':'❌').join('') : '—';
+  const langLine = state.language.guesses.length ? (state.language.status==='won' ? `✅ ${state.language.guesses.length}/${MAX_LANG_TRIES}` : '❌') : '—';
+  const text = `Flaguesser #${issueNo}\nFlag: ${state.flag.status==='won'?state.flag.guesses.length:'X'}/${MAX_FLAG_TRIES}  ${flagLines.join(' ')}\nLocate: ${mapLine}\nNeighbours: ${neighborLine}\nLanguage: ${langLine}`;
+  try{ await navigator.clipboard.writeText(text); showToast('Result copied to clipboard'); }
+  catch(e){ showToast('Could not copy — try manually'); }
+});
+
+// ================= Stage: Language (daily) =================
+const MAX_LANG_TRIES = 2;
+const langFlagImg=$('langFlagImg'), langCountryName=$('langCountryName'), langForm=$('langForm'),
+  langInput=$('langInput'), langAutocomplete=$('langAutocomplete'), langResult=$('langResult'),
+  langSubmitBtn=$('langSubmitBtn'), langMsg=$('langMsg'), langNextBtn=$('langNextBtn'),
+  langTriesTrack=$('langTriesTrack');
+
+const langAC = makeAutocomplete(langInput, langAutocomplete, UNIQUE_LANGS,
+  ()=>{}, ()=> new Set(state.language.guesses.map(g=>g.toLowerCase())));
+
+function renderLanguageStage(){
+  langFlagImg.src = `https://flagcdn.com/w640/${target.code}.png`;
+  langCountryName.textContent = target.name;
+  langTriesTrack.innerHTML = '';
+  for(let i=0;i<MAX_LANG_TRIES;i++){
+    const div=document.createElement('div'); div.className='stub';
+    const g = state.language.guesses[i];
+    if(g !== undefined) div.classList.add(g.toLowerCase()===target.lang.toLowerCase() ? 'hit' : 'miss');
+    langTriesTrack.appendChild(div);
+  }
+  const done = state.language.status !== 'playing';
+  langInput.disabled = done; langSubmitBtn.disabled = done;
+  langNextBtn.hidden = !done;
+  if(done){
+    langResult.innerHTML = state.language.status==='won'
+      ? `<div class="lang-result correct">Correct — ${target.lang}.</div>`
+      : `<div class="lang-result wrong">The answer was ${target.lang}.</div>`;
+  } else if(state.language.guesses.length > 0){
+    langResult.innerHTML = `<div class="lang-result wrong">Not ${state.language.guesses[state.language.guesses.length-1]} — one more try.</div>`;
+  } else {
+    langResult.innerHTML = '';
+  }
+}
+
+langForm.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  if(state.language.status!=='playing') return;
+  const raw = langInput.value.trim();
+  if(!raw) return;
+  if(!UNIQUE_LANGS.some(l=>l.toLowerCase()===raw.toLowerCase())){
+    langMsg.textContent='Not a recognised language — pick one from the list.'; shakeEl(langInput); return;
+  }
+  if(state.language.guesses.some(g=>g.toLowerCase()===raw.toLowerCase())){
+    langMsg.textContent='Already tried that one.'; shakeEl(langInput); return;
+  }
+  langMsg.textContent=''; langAC.close();
+  state.language.guesses.push(raw);
+  langInput.value='';
+  if(raw.toLowerCase() === target.lang.toLowerCase()) state.language.status='won';
+  else if(state.language.guesses.length >= MAX_LANG_TRIES) state.language.status='lost';
+  await saveGame();
+  renderLanguageStage();
+});
+langNextBtn.addEventListener('click', ()=>goToStage('summary'));
+
+// ================= Stage routing =================
+function goToStage(stage){
+  state.stage = stage;
+  saveGame();
+  renderStages();
+}
+function renderStages(){
+  ['stageFlag','stageMap','stageNeighbors','stageLanguage','stageSummary'].forEach(id=>{ $(id).hidden = true; });
+  const map = {flag:'stageFlag', map:'stageMap', neighbors:'stageNeighbors', language:'stageLanguage', summary:'stageSummary'};
+  $(map[state.stage]).hidden = false;
+  $(map[state.stage]).style.animation='none';
+  void $(map[state.stage]).offsetWidth;
+  $(map[state.stage]).style.animation='';
+
+  document.querySelectorAll('.seg').forEach(seg=>{
+    const s = seg.dataset.seg;
+    seg.classList.remove('done','current');
+    const order = ['flag','map','neighbors','language'];
+    const curIdx = order.indexOf(state.stage==='summary' ? 'language' : state.stage);
+    const segIdx = order.indexOf(s);
+    if(state.stage==='summary' || segIdx < curIdx) seg.classList.add('done');
+    else if(segIdx === curIdx) seg.classList.add('current');
+  });
+  document.querySelectorAll('.stage-labels span').forEach(el=>{
+    el.classList.toggle('active', el.dataset.label === (state.stage==='summary' ? '' : state.stage));
+  });
+
+  renderFlagStage();
+  renderMapStage();
+  renderNeighborsStage();
+  renderLanguageStage();
+  renderSummaryStage();
+}
+
+function renderHeaderInfo(){
+  $('issueLabel').textContent = `Dispatch No. ${issueNo}`;
+  $('issueSmall').textContent = `#${issueNo}`;
+  $('dateLabel').textContent = fmtDate();
+}
+
+// ================= Countdown & rollover =================
+function tickCountdown(){
+  const now=new Date(); let diff = nextMidnight()-now;
+  if(diff<=0){ handleRollover(); diff = nextMidnight()-new Date(); }
+  const h=String(Math.floor(diff/3600000)).padStart(2,'0');
+  const m=String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  const s=String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+  $('countdown').textContent=`${h}:${m}:${s}`;
+}
+async function handleRollover(){
+  const newKey = todayKey();
+  if(newKey===currentKey) return;
+  currentKey=newKey;
+  idx = ((dayIndex() % ROTATION_CODES.length) + ROTATION_CODES.length) % ROTATION_CODES.length;
+  targetCode = ROTATION_CODES[idx];
+  target = CODE_LOOKUP[targetCode];
+  geo = GEO_DATA[targetCode];
+  issueNo = dayIndex()+1;
+  state = freshState();
+  await loadGame();
+  renderHeaderInfo();
+  renderStages();
+}
+setInterval(tickCountdown, 1000);
+
+// ================= Modals =================
+function openModal(id){ $(id).hidden=false; }
+function closeModal(id){ $(id).hidden=true; }
+$('howtoBtn').addEventListener('click', ()=>openModal('howtoOverlay'));
+$('statsBtn').addEventListener('click', async ()=>{
+  const stats = await loadStats();
+  $('statPlayed').textContent = stats.played;
+  $('statWinPct').textContent = stats.played ? Math.round(100*stats.wins/stats.played)+'%' : '0%';
+  $('statCurrent').textContent = stats.currentStreak;
+  $('statMax').textContent = stats.maxStreak;
+  const maxDist = Math.max(1, ...stats.dist);
+  $('distContainer').innerHTML = stats.dist.map((v,i)=>`
+    <div class="dist-row"><span>${i+1}</span><div class="dist-track"><div class="dist-bar" style="width:${Math.max(8,(v/maxDist)*100)}%">${v||''}</div></div></div>`).join('');
+  openModal('statsOverlay');
+});
+document.querySelectorAll('[data-close]').forEach(btn=>btn.addEventListener('click', ()=>closeModal(btn.dataset.close)));
+document.querySelectorAll('.modal-overlay').forEach(ov=>ov.addEventListener('click',(e)=>{ if(e.target===ov) closeModal(ov.id); }));
+
+// ================= Init =================
+(async function init(){
+  renderHeaderInfo();
+  await loadGame();
+  renderStages();
+  tickCountdown();
+})();
+
+})();
+</script>
+</body>
+</html>
